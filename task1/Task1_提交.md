@@ -2,7 +2,7 @@
 
 **姓名：**  
 **学号/编号：**  
-**提交日期：**  
+**提交日期：** 2026-02-10  
 
 ---
 
@@ -12,9 +12,10 @@
 
 | 项 | 完成 | 说明 |
 |----|:----:|------|
-| 环境搭建（Go、go-ethereum、SEPOLIA_RPC_URL） | ☐ | |
-| 查询区块：运行 query-block，输出区块信息 | ☐ | |
-| 发送交易：运行 send-eth，完成转账并输出交易哈希 | ☐ | |
+| 环境搭建（Go、go-ethereum、SEPOLIA_RPC_URL） | ☑ | 已配置 .env 与 SEPOLIA_RPC_URL |
+| 查询区块：运行 query-block，输出区块信息 | ☑ | 见下方运行结果，区块 10223085 |
+| 发送交易：运行 send-eth，完成转账并输出交易哈希 | ☑ | 已转 0.1 ETH，交易已确认 |
+
 
 ### 1.2 运行结果
 
@@ -60,10 +61,11 @@ cjq_ubuntu@LAPTOP-CJQ:~/web3/projects/dapp-task/task1/blockchain-read-write$ go 
 
 | 项 | 完成 | 说明 |
 |----|:----:|------|
-| 编写 Counter.sol 并编译得到 ABI/BIN | ☐ | |
-| 使用 abigen 生成 Go 绑定（contract/counter.go） | ☐ | |
-| 部署合约：运行 deploy-counter，获得合约地址 | ☐ | |
-| 调用合约：运行 call-counter，完成 increment 并输出 count | ☐ | |
+| 编写 Counter.sol 并编译得到 ABI/BIN | ☑ | solcjs 生成 .bin / .abi |
+| 使用 abigen 生成 Go 绑定（contract/counter.go） | ☑ | 已生成 counter.go |
+| 部署合约：运行 deploy-counter，获得合约地址 | ☑ | 见下方，约 13.4s 部署完成 |
+| 调用合约：运行 call-counter，完成 increment 并输出 count | ☑ | count 0→1，交易已确认 |
+
 
 ### 2.2 运行结果
 
@@ -93,5 +95,14 @@ Increment 交易已发送: 0x7491a3be26d0436493c30c924a62408e9562b2da9f499c749b1
 
 **合约地址（Sepolia）：** `0x93d34e663812cD52Ba0f7d0bf608Df9f09A97DaF`
 
+---
+
+## 三、备注
+
+- **环境**：WSL2 (Linux)，Go + go-ethereum，Sepolia 测试网。
+- **发送交易**：地址已脱敏展示，未包含私钥；交易哈希可在 Etherscan 查看。
+- **合约**：Counter 使用 solcjs 编译、abigen 生成 Go 绑定，部署与调用均成功。
+
+---
 
 *提交时可将本文件重命名为「姓名_Task1_提交.md」或按课程要求命名。*
